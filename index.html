@@ -115,32 +115,59 @@
       transition: var(--transition);
     }
 
-    /* ─── HERO ─── */
-    .hero {
+    /* ─── SCROLL-VIDEO HERO ─── */
+    .scroll-video-hero {
+      height: 250vh; /* 250vh = el doble de rápido */
       position: relative;
-      width: 100%;
+    }
+    .scroll-video-sticky {
+      position: sticky;
+      top: 0;
       height: 100vh;
-      min-height: 600px;
+      width: 100%;
       overflow: hidden;
     }
-    .hero-video {
+    .scroll-video-sticky video {
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
     }
-    .hero-overlay {
+    .hero-content {
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(10, 22, 40, 0.65);
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      z-index: 2;
+      background: rgba(10, 22, 40, 0.65);
+      color: white;
       text-align: center;
       padding: 0 24px;
     }
-    .hero-content { max-width: 800px; }
+
+    /* Barra de progreso del scroll */
+    .scroll-progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      z-index: 3;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--color-accent);
+      transition: width 0.05s linear;
+    }
     .hero-badge {
       display: inline-block;
       background: var(--color-accent);
@@ -582,12 +609,18 @@
       .header-logo span { display: none; }
       .hero-buttons { flex-direction: column; align-items: center; }
       .hero-buttons .btn { width: 100%; max-width: 320px; justify-content: center; }
+      .scroll-video-hero { height: 100vh; }
+      .scroll-video-sticky { position: relative; }
       .services-grid { grid-template-columns: 1fr; }
       .carousel-arrow.prev { left: 4px; }
       .carousel-arrow.next { right: 4px; }
       .reasons-grid { grid-template-columns: 1fr; }
       .director-index { grid-template-columns: 1fr; gap: 32px; }
       .director-visual img { height: 260px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-video-hero { height: 100vh; }
     }
   </style>
 </head>
@@ -617,9 +650,10 @@
 </header>
 
 <!-- ═══════ HERO ═══════ -->
-<section class="hero">
-  <video class="hero-video" src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay playsinline muted loop></video>
-  <div class="hero-overlay">
+<!-- SCROLL-VIDEO-SECTION -->
+<section class="scroll-video-hero" id="scroll-hero">
+  <div class="scroll-video-sticky">
+    <video id="heroVideo" src="assets/hero.mp4" poster="assets/hero-poster.jpg" playsinline muted preload="auto"></video>
     <div class="hero-content">
       <span class="hero-badge">&#127942; Primer lugar en Olimpiada Infantil</span>
       <h1>Colegio Vasco de Quiroga</h1>
@@ -631,6 +665,9 @@
           +52 55 1307 2032
         </a>
       </div>
+    </div>
+    <div class="scroll-progress-bar">
+      <div class="scroll-progress-fill" id="progressFill"></div>
     </div>
   </div>
 </section>
@@ -889,6 +926,84 @@
   </div>
 </footer>
 
+<script>
+(function() {
+  const video = document.getElementById('heroVideo');
+  const hero = document.getElementById('scroll-hero');
+  const progressFill = document.getElementById('progressFill');
+
+  if (!video || !hero) return;
+
+  // Detectar móvil
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (isMobile || prefersReduced) {
+    // En móvil: autoplay normal
+    video.autoplay = true;
+    video.loop = true;
+    video.play().catch(function() {});
+    return;
+  }
+
+  // Desktop: scroll-driven
+  video.pause();
+  video.currentTime = 0;
+
+  var isVideoReady = false;
+
+  video.addEventListener('loadedmetadata', function() {
+    isVideoReady = true;
+  });
+
+  // Forzar carga
+  video.load();
+
+  function updateVideo() {
+    if (!isVideoReady || !video.duration) return;
+
+    var heroRect = hero.getBoundingClientRect();
+    var heroTop = heroRect.top;
+    var heroHeight = hero.offsetHeight;
+    var windowHeight = window.innerHeight;
+
+    // Progreso del scroll dentro de la sección
+    var scrolled = -heroTop;
+    var scrollable = heroHeight - windowHeight;
+
+    if (scrolled <= 0) {
+      video.currentTime = 0;
+      if (progressFill) progressFill.style.width = '0%';
+      return;
+    }
+
+    if (scrolled >= scrollable) {
+      video.currentTime = video.duration;
+      if (progressFill) progressFill.style.width = '100%';
+      return;
+    }
+
+    var progress = scrolled / scrollable;
+    video.currentTime = progress * video.duration;
+    if (progressFill) progressFill.style.width = (progress * 100) + '%';
+  }
+
+  // Usar requestAnimationFrame para suavidad
+  var ticking = false;
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      requestAnimationFrame(function() {
+        updateVideo();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // Actualizar también al redimensionar
+  window.addEventListener('resize', updateVideo);
+})();
+</script>
 <script>
   // Menú móvil
   document.getElementById('menuToggle').addEventListener('click', function() {
