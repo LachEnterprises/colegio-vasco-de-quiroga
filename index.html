@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colegio Vasco de Quiroga — Primaria en Iztapalapa | Excelencia Educativa</title>
+  <meta name="description" content="Primaria Vasco de Quiroga en Iztapalapa, CDMX. Primer lugar en Olimpiada Infantil 3 años consecutivos. Inglés intensivo, robótica, STEAM. Colegiaturas desde $3,600. ¡Contáctanos!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #0d2137;
+      --color-accent: #c4992b;
+      --color-dark: #0a1628;
+      --color-light: #f8f7f4;
+      --color-white: #ffffff;
+      --color-text: #333333;
+      --color-text-light: #666666;
+      --color-border: #e0ddd4;
+      --font-heading: 'Poppins', sans-serif;
+      --font-body: 'Lora', serif;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-hover: 0 8px 40px rgba(0,0,0,0.14);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background: var(--color-white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.2; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ─── HEADER ─── */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      padding: 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 24px;
+    }
+    .header-logo { display: flex; align-items: center; gap: 10px; }
+    .header-logo img { height: 48px; width: auto; }
+    .header-logo span {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--color-primary);
+      line-height: 1.3;
+    }
+    .header-nav { display: flex; align-items: center; gap: 32px; }
+    .header-nav a {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-primary);
+      transition: var(--transition);
+      position: relative;
+    }
+    .header-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--color-accent);
+      transition: var(--transition);
+    }
+    .header-nav a:hover::after,
+    .header-nav a.active::after { width: 100%; }
+    .header-phone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--color-accent);
+      white-space: nowrap;
+    }
+    .header-phone svg { width: 20px; height: 20px; }
+    .menu-toggle {
+      display: none;
+      background: none; border: none;
+      cursor: pointer; padding: 8px;
+      flex-direction: column; gap: 5px;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--color-primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ─── HERO / SCROLL-VIDEO-SECTION ─── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 300vh;          /* espacio de scroll para controlar el video */
+      min-height: 600px;
+    }
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .hero-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      will-change: transform;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(10, 22, 40, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .hero-content { max-width: 800px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--color-accent);
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 20px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+    .hero-content h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      color: var(--color-white);
+      margin-bottom: 16px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .hero-content p {
+      font-size: clamp(16px, 2vw, 20px);
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 36px;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 16px;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--color-accent);
+      color: var(--color-white);
+    }
+    .btn-primary:hover {
+      background: #b08720;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(196, 153, 43, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--color-white);
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--color-white);
+    }
+    .btn-whatsapp { background: #25D366; color: #fff; }
+    .btn-whatsapp:hover { background: #1da851; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+
+    /* ─── SECTION BADGE ─── */
+    .section-badge {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--color-accent);
+      margin-bottom: 12px;
+    }
+
+    /* ─── WHY US ─── */
+    .section { padding: 100px 0; }
+    .section-light { background: var(--color-light); }
+    .section-dark { background: var(--color-primary); color: var(--color-white); }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--color-text-light);
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+    .section-header { text-align: center; margin-bottom: 60px; }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+    .reason-card {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .reason-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+    .reason-icon {
+      width: 64px; height: 64px;
+      margin: 0 auto 20px;
+      background: #f0ebe0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    .reason-card h3 {
+      font-size: 20px;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+    .reason-card p { font-size: 15px; color: var(--color-text-light); }
+
+    /* ─── SERVICES ─── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+    }
+    .service-card {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .service-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #d0d0d0;
+    }
+    .service-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
+    .service-body h3 { font-size: 20px; color: var(--color-primary); margin-bottom: 8px; }
+    .service-body p { font-size: 15px; color: var(--color-text-light); flex: 1; }
+
+    /* ─── NUMBERS ─── */
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      text-align: center;
+    }
+    .number-card .number {
+      font-family: var(--font-heading);
+      font-size: clamp(40px, 6vw, 56px);
+      font-weight: 800;
+      color: var(--color-accent);
+    }
+    .number-card .label {
+      font-size: 16px;
+      color: rgba(255,255,255,0.8);
+      margin-top: 4px;
+    }
+
+    /* ─── DIRECTOR ─── */
+    .director-index {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .director-visual {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-hover);
+    }
+    .director-visual img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+    }
+    .director-visual::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to top, rgba(13,33,55,0.7), transparent);
+    }
+    .director-visual .director-label {
+      position: absolute;
+      bottom: 20px; left: 24px;
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 14px;
+      z-index: 1;
+      opacity: 0.9;
+    }
+    .director-bio .director-name {
+      font-size: clamp(24px, 3vw, 36px);
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+    .director-bio .director-role {
+      font-size: 16px;
+      color: var(--color-accent);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .director-bio .director-quote {
+      font-size: 20px;
+      font-style: italic;
+      color: var(--color-text);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      padding-left: 20px;
+      border-left: 3px solid var(--color-accent);
+    }
+    .director-bio p {
+      font-size: 15px;
+      color: var(--color-text-light);
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+    .director-credentials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .cred-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-light);
+      padding: 10px 16px;
+      border-radius: 50px;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-primary);
+    }
+    .cred-badge .cred-icon { font-size: 16px; }
+
+    /* ─── TESTIMONIALS CAROUSEL ─── */
+    .testimonials-carousel {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .testimonials-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .testimonial-slide {
+      min-width: 100%;
+      padding: 0 4px;
+    }
+    .testimonial-card {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      height: 100%;
+    }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: var(--font-heading);
+      font-size: 80px;
+      color: var(--color-accent);
+      position: absolute;
+      top: 16px; left: 24px;
+      line-height: 1;
+      opacity: 0.3;
+    }
+    .testimonial-text {
+      font-size: 17px;
+      font-style: italic;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-author img {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ddd;
+    }
+    .testimonial-author strong {
+      display: block;
+      font-family: var(--font-heading);
+      color: var(--color-primary);
+    }
+    .testimonial-stars { color: var(--color-accent); font-size: 14px; }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .carousel-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--color-border);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .carousel-dot.active { background: var(--color-accent); transform: scale(1.3); }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--color-white);
+      border: 2px solid var(--color-border);
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      color: var(--color-primary);
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    .carousel-arrow:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    .carousel-arrow.prev { left: -22px; }
+    .carousel-arrow.next { right: -22px; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 32px;
+    }
+    .testimonial-card {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: var(--font-heading);
+      font-size: 80px;
+      color: var(--color-accent);
+      position: absolute;
+      top: 16px; left: 24px;
+      line-height: 1;
+      opacity: 0.3;
+    }
+    .testimonial-text {
+      font-size: 17px;
+      font-style: italic;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-author img {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ddd;
+    }
+    .testimonial-author strong {
+      display: block;
+      font-family: var(--font-heading);
+      color: var(--color-primary);
+    }
+    .testimonial-stars { color: var(--color-accent); font-size: 14px; }
+
+    /* ─── CTA ─── */
+    .cta { text-align: center; }
+    .cta-text { font-size: 20px; margin-bottom: 32px; opacity: 0.9; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--color-dark);
+      color: rgba(255,255,255,0.7);
+      padding: 60px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col img { height: 52px; width: auto; margin-bottom: 16px; }
+    .footer-col h4 {
+      font-size: 16px;
+      color: var(--color-white);
+      margin-bottom: 16px;
+    }
+    .footer-col p, .footer-col a { font-size: 14px; line-height: 2; }
+    .footer-col a:hover { color: var(--color-accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      .section { padding: 64px 0; }
+      .header-nav { display: none; }
+      .header-nav.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; width: 100%;
+        background: var(--color-white);
+        padding: 24px;
+        gap: 16px;
+        border-bottom: 2px solid var(--color-accent);
+        box-shadow: var(--shadow);
+      }
+      .menu-toggle { display: flex; }
+      .header-logo span { display: none; }
+      .hero { height: 200vh; }                           /* menos scroll en móvil */
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .hero-buttons .btn { width: 100%; max-width: 320px; justify-content: center; }
+      .services-grid { grid-template-columns: 1fr; }
+      .carousel-arrow.prev { left: 4px; }
+      .carousel-arrow.next { right: 4px; }
+      .reasons-grid { grid-template-columns: 1fr; }
+      .director-index { grid-template-columns: 1fr; gap: 32px; }
+      .director-visual img { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">
+      <img src="assets/logo.png" alt="Colegio Vasco de Quiroga — Logo">
+      <span>Colegio Vasco<br>de Quiroga</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="header-nav" id="headerNav">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <a href="https://wa.me/5215513072032?text=Hola,%20me%20gustaría%20solicitar%20información%20de%20su%20Primaria" target="_blank" class="header-phone" aria-label="Contactar por WhatsApp">
+      <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      +52 55 1307 2032
+    </a>
+  </div>
+</header>
+
+<!-- ═══════ HERO ═══════ -->
+<!-- SCROLL-VIDEO-SECTION: el video avanza con el scroll del usuario -->
+<section class="hero" id="scroll-hero">
+  <div class="hero-sticky" id="heroSticky">
+    <video class="hero-video" id="heroVideo" poster="assets/hero-poster.jpg" playsinline muted preload="auto" disableRemotePlayback></video>
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <span class="hero-badge">&#127942; Primer lugar en Olimpiada Infantil</span>
+        <h1>Colegio Vasco de Quiroga</h1>
+        <p>Excelencia educativa en Iztapalapa. Formamos líderes con inglés intensivo, robótica y enfoque STEAM.</p>
+        <div class="hero-buttons">
+          <a href="contacto.html" class="btn btn-primary">Solicitar presupuesto</a>
+          <a href="https://wa.me/5215513072032?text=Hola,%20me%20gustaría%20solicitar%20información%20de%20su%20Primaria" target="_blank" class="btn btn-whatsapp">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            +52 55 1307 2032
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ POR QUÉ ELEGIRNOS ═══════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">¿Por qué elegirnos?</span>
+      <h2 class="section-title">Una educación que marca la diferencia</h2>
+      <p class="section-subtitle">Más de 3 años consecutivos siendo el primer lugar en la Olimpiada del Conocimiento Infantil en Iztapalapa.</p>
+    </div>
+    <div class="reasons-grid">
+      <div class="reason-card">
+        <div class="reason-icon">&#127891;</div>
+        <h3>Excelencia Académica</h3>
+        <p>Primer lugar en la Olimpiada del Conocimiento Infantil durante tres años consecutivos. Resultados que nos respaldan.</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">&#127758;</div>
+        <h3>Inglés Intensivo</h3>
+        <p>Hasta 10 horas de inglés a la semana. Nuestros alumnos desarrollan verdadero bilingüismo desde temprana edad.</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">&#129302;</div>
+        <h3>Enfoque STEAM</h3>
+        <p>Ciencia, Tecnología, Ingeniería, Artes y Matemáticas integradas en un modelo educativo de vanguardia.</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">&#128176;</div>
+        <h3>Accesibilidad</h3>
+        <p>Colegiaturas desde $3,600 al mes con facilidades de pago a 3, 6 y 9 meses sin intereses. Inscripciones desde $2,000.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SERVICIOS PRINCIPALES ═══════ -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Servicios</span>
+      <h2 class="section-title">Lo que ofrecemos a tu hijo</h2>
+      <p class="section-subtitle">Una formación integral que va más allá del aula tradicional.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1500995617113-cf789362a3e1?w=800&h=500&fit=crop&auto=format" alt="Niños de diferentes culturas comunicándose — aprendizaje de inglés con alcance internacional" loading="lazy">
+        <div class="service-body">
+          <h3>Inglés Intensivo</h3>
+          <p>Hasta 10 horas semanales de inglés con metodología comunicativa. Preparamos a nuestros alumnos para un mundo globalizado.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="https://plus.unsplash.com/premium_photo-1663091651850-bd044f089c31?w=800&h=500&fit=crop&auto=format" alt="Niño interactuando con robot educativo en clase de robótica — aprendizaje STEAM interactivo" loading="lazy">
+        <div class="service-body">
+          <h3>Robótica y Tecnología</h3>
+          <p>Actividades extracurriculares de robótica que desarrollan el pensamiento lógico, la creatividad y habilidades del futuro.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1772627876581-3f3badb339ae?w=800&h=500&fit=crop&auto=format" alt="Banda escolar infantil con instrumentos musicales — música y danza en el Colegio Vasco de Quiroga" loading="lazy">
+        <div class="service-body">
+          <h3>Música y Danza</h3>
+          <p>Nuestra oferta educativa incluye formación artística con música y danza como parte del desarrollo integral de cada estudiante.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ NÚMEROS DE CONFIANZA ═══════ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="numbers-grid">
+      <div class="number-card">
+        <div class="number">3</div>
+        <div class="label">Años consecutivos siendo<br>primer lugar en la Olimpiada Infantil</div>
+      </div>
+      <div class="number-card">
+        <div class="number">10</div>
+        <div class="label">Horas de inglés<br>a la semana</div>
+      </div>
+      <div class="number-card">
+        <div class="number">6</div>
+        <div class="label">Grados de primaria<br>con excelencia</div>
+      </div>
+      <div class="number-card">
+        <div class="number">3, 6 y 9</div>
+        <div class="label">Meses sin intereses<br>en pagos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ DIRECTOR ═══════ -->
+<section class="section section-light">
+  <div class="container">
+    <div class="director-index">
+      <div class="director-visual">
+        <img src="assets/Gerardo.png" alt="Dr. Gerardo Rodríguez Dávila — Director del Colegio Vasco de Quiroga">
+        <div class="director-label">Dr. Gerardo Rodríguez Dávila · Director General</div>
+      </div>
+      <div class="director-bio">
+        <span class="section-badge">Liderazgo</span>
+        <h2 class="director-name">Un director que hace la diferencia</h2>
+        <p class="director-role">Doctor en Dirección e Innovación de Instituciones</p>
+        <p class="director-quote">"Combinamos el rigor de la ciencia, la sensibilidad de la psicología educativa y el poder de la tecnología para formar a los líderes del mañana."</p>
+        <p>El <strong>Dr. Gerardo Rodríguez Dávila</strong> lidera el Colegio Vasco de Quiroga con una visión única que integra <strong>educación, tecnología e innovación institucional</strong>. Con más de 8 años de experiencia en gestión directiva, dos licenciaturas —Ingeniería Geológica por la UNAM y Psicología Educativa por la UPN—, una maestría en Administración de Instituciones Educativas y un doctorado en Dirección e Innovación, su perfil multidisciplinario es el motor que impulsa la excelencia de nuestra escuela.</p>
+        <p>Bajo su liderazgo, el colegio ha implementado <strong>Google Classroom, Moodle y herramientas de inteligencia artificial</strong>, además de programas de intervención psicopedagógica personalizados. Actualmente se forma en Ciencia de Datos (Python, SQL, Machine Learning) para llevar la toma de decisiones educativas al siguiente nivel.</p>
+        <div class="director-credentials">
+          <span class="cred-badge"><span class="cred-icon">&#127891;</span> Doctorado — IEU</span>
+          <span class="cred-badge"><span class="cred-icon">&#127976;</span> Ingeniería — UNAM</span>
+          <span class="cred-badge"><span class="cred-icon">&#128214;</span> Psicología Educativa — UPN</span>
+          <span class="cred-badge"><span class="cred-icon">&#127758;</span> Inglés C2</span>
+          <span class="cred-badge"><span class="cred-icon">&#127942;</span> Premio UNAM</span>
+          <span class="cred-badge"><span class="cred-icon">&#129302;</span> IA & Data Science</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TESTIMONIOS ═══════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Testimonios</span>
+      <h2 class="section-title">Lo que los papás dicen de nosotros</h2>
+    </div>
+    <div class="testimonials-carousel" id="testimonialCarousel">
+      <button class="carousel-arrow prev" id="carouselPrev" aria-label="Anterior testimonio">&#8249;</button>
+      <button class="carousel-arrow next" id="carouselNext" aria-label="Siguiente testimonio">&#8250;</button>
+      <div class="testimonials-track" id="testimonialTrack">
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <p class="testimonial-text">¡Mi hijo está contentísimo con su escuela! Ya no me cuesta trabajo levantarlo para llevarlo.</p>
+            <div class="testimonial-author">
+              <img src="https://vascodequirogacolegio.com/wp-content/uploads/https___app.unbouncepreview.com_publish_assets_80d20c31-f38e-40b1-b444-477e63fe7fb5_183d8bde-paola-perfil_102s02s00000000000001o.jpg" alt="Rosaura Cabrera" loading="lazy">
+              <div>
+                <strong>Rosaura Cabrera</strong>
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <p class="testimonial-text">Me gusta que le enseñen robótica a mi hijo en su colegio, es una habilidad que muy posiblemente le servirá en un futuro.</p>
+            <div class="testimonial-author">
+              <img src="https://vascodequirogacolegio.com/wp-content/uploads/https___app.unbouncepreview.com_publish_assets_0600d9b7-adf9-4493-8232-2330962b259e_75912542-302116564-353725546878959-2754212278871947376-n_102s02s00000000000001o.jpg" alt="Omar Cruz" loading="lazy">
+              <div>
+                <strong>Omar Cruz</strong>
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <p class="testimonial-text">El enfoque en inglés y tecnología fue lo que nos convenció. Mi hija llega emocionada todos los días contándonos lo que aprendió. En dos años su nivel de inglés nos ha sorprendido.</p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1652883254451-a7c2b94cc35b?w=100&h=100&fit=crop&auto=format" alt="Luis Hernández" loading="lazy">
+              <div>
+                <strong>Luis Hernández</strong>
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <p class="testimonial-text">Como mamá, lo que más valoro es la atención personalizada. El equipo docente conoce a cada niño por su nombre y sus necesidades. La comunicación con los papás es excelente.</p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1598292254404-da6a31f7fa75?w=100&h=100&fit=crop&auto=format" alt="Alicia Sánchez" loading="lazy">
+              <div>
+                <strong>Alicia Sánchez</strong>
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA FINAL ═══════ -->
+<section class="section section-light cta">
+  <div class="container">
+    <h2 class="section-title">¿Listo para darle a tu hijo<br>la educación que merece?</h2>
+    <p class="cta-text">Colegiaturas desde $3,600 al mes, inscripciones desde $2,000</p>
+    <div class="hero-buttons">
+      <a href="contacto.html" class="btn btn-primary">Solicitar presupuesto</a>
+      <a href="https://wa.me/5215513072032?text=Hola,%20me%20gustaría%20solicitar%20información%20de%20su%20Primaria" target="_blank" class="btn btn-whatsapp">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        +52 55 1307 2032
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img src="assets/logo.png" alt="Colegio Vasco de Quiroga — Logo">
+        <p>Excelencia educativa en Iztapalapa.<br>Formando líderes del mañana.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="index.html">Inicio</a><br>
+        <a href="servicios.html">Servicios</a><br>
+        <a href="nosotros.html">Nosotros</a><br>
+        <a href="contacto.html">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>Calle Madrid #64, Col. Cerro de la Estrella<br>Alc. Iztapalapa, C.P. 09860<br>Ciudad de México</p>
+        <a href="https://wa.me/5215513072032" style="color:#25D366;">+52 55 1307 2032</a>
+        <!-- REVISAR: Email no encontrado en el HTML original -->
+      </div>
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <a href="https://www.linkedin.com/in/gerardo-rodriguez-davila-447992124/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;line-height:2;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn del Director
+        </a>
+        <a href="https://www.facebook.com/vascodequirogaoficial/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;line-height:2;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a href="https://www.instagram.com/colegiovascodequiroga/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;line-height:2;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="url(#ig-gradient)"><defs><linearGradient id="ig-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F58529"/><stop offset="25%" stop-color="#DD2A7B"/><stop offset="50%" stop-color="#8134AF"/><stop offset="100%" stop-color="#515BD4"/></linearGradient></defs><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          Instagram
+        </a>
+        <a href="https://wa.me/5215513072032" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;line-height:2;color:#25D366;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp
+        </a>
+        <a href="#" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;line-height:2;color:rgba(255,255,255,0.5);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          TikTok <!-- PENDIENTE: liga real -->
+        </a>
+        <a href="#" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;line-height:2;color:rgba(255,255,255,0.5);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          YouTube <!-- PENDIENTE: liga real -->
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Colegio Vasco de Quiroga. Todos los derechos reservados. &mdash; <a href="#" style="color:inherit;">Aviso de privacidad</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ═══ SCROLL-VIDEO: sincroniza el video con el scroll ═══
+  (function() {
+    const hero = document.getElementById('scroll-hero');
+    const video = document.getElementById('heroVideo');
+    if (!hero || !video) return;
+
+    video.pause();
+    video.currentTime = 0;
+
+    let started = false;
+
+    function updateVideo() {
+      if (!started && video.readyState < 2) {
+        requestAnimationFrame(updateVideo);
+        return;
+      }
+
+      const heroRect = hero.getBoundingClientRect();
+      const heroHeight = heroRect.height;
+      const scrollRange = heroHeight - window.innerHeight;
+
+      if (scrollRange <= 0) {
+        requestAnimationFrame(updateVideo);
+        return;
+      }
+
+      // Progreso: 0 = hero recién visible, 1 = hero a punto de salir
+      const progress = Math.max(0, Math.min(1, -heroRect.top / scrollRange));
+      video.currentTime = progress * (video.duration * 0.999);
+
+      requestAnimationFrame(updateVideo);
+    }
+
+    // Arrancar cuando el video tenga metadatos
+    if (video.readyState >= 2) {
+      started = true;
+      requestAnimationFrame(updateVideo);
+    } else {
+      video.addEventListener('loadedmetadata', function() {
+        video.currentTime = 0;
+        started = true;
+      });
+      requestAnimationFrame(updateVideo); // corre desde ya, esperando readyState
+    }
+  })();
+</script>
+<script>
+  // Menú móvil
+  document.getElementById('menuToggle').addEventListener('click', function() {
+    document.getElementById('headerNav').classList.toggle('open');
+  });
+
+  // Carrusel de testimonios
+  (function() {
+    const track = document.getElementById('testimonialTrack');
+    const dotsContainer = document.getElementById('carouselDots');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const total = slides.length;
+    let current = 0;
+    let interval;
+
+    // Crear dots
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Testimonio ' + (i + 1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+    }
+    const dots = document.querySelectorAll('.carousel-dot');
+
+    function goTo(index) {
+      current = index;
+      track.style.transform = 'translateX(-' + (current * 100) + '%)';
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function next() { goTo((current + 1) % total); }
+    function prev() { goTo((current - 1 + total) % total); }
+
+    nextBtn.addEventListener('click', () => { next(); resetAuto(); });
+    prevBtn.addEventListener('click', () => { prev(); resetAuto(); });
+
+    // Touch
+    let startX = 0;
+    track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+    track.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) { diff > 0 ? next() : prev(); resetAuto(); }
+    });
+
+    function autoAdvance() { interval = setInterval(next, 5000); }
+    function resetAuto() { clearInterval(interval); autoAdvance(); }
+    autoAdvance();
+  })();
+</script>
+</body>
+</html>

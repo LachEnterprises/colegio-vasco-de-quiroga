@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios Educativos en Iztapalapa | Colegio Vasco de Quiroga</title>
+  <meta name="description" content="Conoce nuestros servicios educativos: inglés intensivo, robótica, música, danza, enfoque STEAM. Primaria de excelencia en Iztapalapa. ¡Solicita informes al +52 55 1307 2032!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #0d2137;
+      --color-accent: #c4992b;
+      --color-dark: #0a1628;
+      --color-light: #f8f7f4;
+      --color-white: #ffffff;
+      --color-text: #333333;
+      --color-text-light: #666666;
+      --color-border: #e0ddd4;
+      --font-heading: 'Poppins', sans-serif;
+      --font-body: 'Lora', serif;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-hover: 0 8px 40px rgba(0,0,0,0.14);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background: var(--color-white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.2; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ─── HEADER ─── */
+    .header { position: sticky; top: 0; z-index: 1000; background: var(--color-white); border-bottom: 1px solid var(--color-border); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 8px 24px; }
+    .header-logo { display: flex; align-items: center; gap: 10px; }
+    .header-logo img { height: 48px; width: auto; }
+    .header-logo span { font-family: var(--font-heading); font-weight: 700; font-size: 14px; color: var(--color-primary); line-height: 1.3; }
+    .header-nav { display: flex; align-items: center; gap: 32px; }
+    .header-nav a { font-family: var(--font-heading); font-size: 14px; font-weight: 500; color: var(--color-primary); transition: var(--transition); position: relative; }
+    .header-nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--color-accent); transition: var(--transition); }
+    .header-nav a:hover::after, .header-nav a.active::after { width: 100%; }
+    .header-phone { display: flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-weight: 600; font-size: 15px; color: var(--color-accent); white-space: nowrap; }
+    .header-phone svg { width: 20px; height: 20px; }
+    .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; flex-direction: column; gap: 5px; }
+    .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--color-primary); border-radius: 2px; transition: var(--transition); }
+
+    /* ─── PAGE HEADER ─── */
+    .page-header {
+      background: linear-gradient(135deg, var(--color-primary), #1a3a5c);
+      color: var(--color-white);
+      padding: 100px 0;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .breadcrumb { font-size: 14px; opacity: 0.8; }
+    .breadcrumb a { color: var(--color-accent); }
+    .section-badge {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-weight: 600; font-size: 13px;
+      text-transform: uppercase; letter-spacing: 2px;
+      color: var(--color-accent); margin-bottom: 12px;
+    }
+
+    /* ─── SECTIONS ─── */
+    .section { padding: 100px 0; }
+    .section-light { background: var(--color-light); }
+    .section-dark { background: var(--color-primary); color: var(--color-white); }
+    .section-title { font-size: clamp(28px, 4vw, 42px); font-weight: 700; margin-bottom: 16px; }
+    .section-subtitle { font-size: 18px; color: var(--color-text-light); max-width: 600px; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+
+    /* ─── SERVICES ─── */
+    .service-full { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 100px; }
+    .service-full:last-child { margin-bottom: 0; }
+    .service-full.reverse { direction: rtl; }
+    .service-full.reverse .service-text { direction: ltr; }
+    .service-img-wrapper {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .service-img-wrapper img {
+      width: 100%; height: 420px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .service-img-wrapper:hover img { transform: scale(1.05); }
+    .service-img-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,33,55,0.25) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .service-full h2 { font-size: clamp(24px, 3vw, 36px); margin-bottom: 20px; color: var(--color-primary); }
+    .service-full p { font-size: 16px; color: var(--color-text-light); margin-bottom: 20px; line-height: 1.8; }
+    .service-features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .service-features li {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 15px; color: var(--color-text);
+    }
+    .service-features li::before {
+      content: '✓'; color: var(--color-accent);
+      font-weight: 700; font-size: 18px;
+    }
+
+    /* ─── PRICES ─── */
+    .prices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .price-card {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+    }
+    .price-card.featured {
+      border: 2px solid var(--color-accent);
+      transform: scale(1.03);
+    }
+    .price-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+    .price-card.featured:hover { transform: scale(1.03) translateY(-6px); }
+    .price-grade { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--color-accent); font-family: var(--font-heading); font-weight: 600; margin-bottom: 8px; }
+    .price-card h2 { font-size: 22px; color: var(--color-primary); margin-bottom: 16px; }
+    .price-amount { font-family: var(--font-heading); font-size: 36px; font-weight: 800; color: var(--color-accent); margin-bottom: 4px; }
+    .price-label { font-size: 14px; color: var(--color-text-light); margin-bottom: 24px; }
+    .price-list { text-align: left; margin-bottom: 28px; }
+    .price-list li {
+      padding: 8px 0; border-bottom: 1px solid var(--color-border); font-size: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .price-list li::before { content: '✓'; color: var(--color-accent); font-weight: 700; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 16px 32px; border-radius: 50px;
+      font-family: var(--font-heading); font-weight: 600; font-size: 16px;
+      transition: var(--transition); border: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--color-accent); color: var(--color-white); }
+    .btn-primary:hover { background: #b08720; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196, 153, 43, 0.4); }
+    .btn-whatsapp { background: #25D366; color: #fff; }
+    .btn-whatsapp:hover { background: #1da851; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+
+    /* ─── CTA ─── */
+    .cta { text-align: center; }
+    .cta-text { font-size: 20px; margin-bottom: 32px; opacity: 0.9; }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+    /* ─── FOOTER ─── */
+    .footer { background: var(--color-dark); color: rgba(255,255,255,0.7); padding: 60px 0 30px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
+    .footer-col img { height: 52px; width: auto; margin-bottom: 16px; }
+    .footer-col h4 { font-size: 16px; color: var(--color-white); margin-bottom: 16px; }
+    .footer-col p, .footer-col a { font-size: 14px; line-height: 2; }
+    .footer-col a:hover { color: var(--color-accent); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; text-align: center; font-size: 13px; }
+
+    @media (max-width: 768px) {
+      .section { padding: 64px 0; }
+      .header-nav { display: none; }
+      .header-nav.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--color-white); padding: 24px; gap: 16px; border-bottom: 2px solid var(--color-accent); box-shadow: var(--shadow); }
+      .menu-toggle { display: flex; }
+      .header-logo span { display: none; }
+      .service-full { grid-template-columns: 1fr; gap: 32px; }
+      .service-full.reverse { direction: ltr; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .hero-buttons .btn { width: 100%; max-width: 320px; justify-content: center; }
+      .prices-grid { grid-template-columns: 1fr; }
+      .price-card.featured { transform: none; }
+      .price-card.featured:hover { transform: translateY(-6px); }
+      .service-img-wrapper img { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">
+      <img src="assets/logo.png" alt="Colegio Vasco de Quiroga — Logo">
+      <span>Colegio Vasco<br>de Quiroga</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="header-nav" id="headerNav">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html" class="active">Servicios</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <a href="https://wa.me/5215513072032?text=Hola,%20me%20gustaría%20solicitar%20información%20de%20su%20Primaria" target="_blank" class="header-phone" aria-label="Contactar por WhatsApp">
+      <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      +52 55 1307 2032
+    </a>
+  </div>
+</header>
+
+<!-- ═══════ PAGE HEADER ═══════ -->
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb"><a href="index.html">Inicio</a> &rsaquo; Servicios</p>
+    <h1>Servicios Educativos</h1>
+    <p>Una formación integral para el futuro de tu hijo</p>
+  </div>
+</section>
+
+<!-- ═══════ INGLÉS INTENSIVO ═══════ -->
+<section class="section">
+  <div class="container">
+    <div class="service-full">
+      <div class="service-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1500995617113-cf789362a3e1?w=800&h=500&fit=crop&auto=format" alt="Niños de diferentes culturas comunicándose — aprendizaje de inglés con alcance internacional" loading="lazy">
+      </div>
+      <div class="service-text">
+        <span class="section-badge">Idiomas</span>
+        <h2>Inglés Intensivo</h2>
+        <p>En el Colegio Vasco de Quiroga damos prioridad absoluta al aprendizaje del inglés. Nuestros alumnos reciben <strong>hasta 10 horas de inglés a la semana</strong>, mucho más que en cualquier otra primaria de Iztapalapa.</p>
+        <p>Utilizamos una metodología comunicativa donde los niños aprenden el idioma de forma natural, hablando, jugando y participando activamente. Nuestro objetivo es que cada alumno egrese con un nivel de inglés real y funcional.</p>
+        <ul class="service-features">
+          <li>Hasta 10 horas semanales</li>
+          <li>Metodología comunicativa</li>
+          <li>Profesores especializados</li>
+          <li>Exposición diaria al idioma</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ STEAM ═══════ -->
+<section class="section section-light">
+  <div class="container">
+    <div class="service-full reverse">
+      <div class="service-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&w=800&h=500&fit=crop&auto=format" alt="Niños realizando experimentos científicos — metodología STEAM en primaria" loading="lazy">
+      </div>
+      <div class="service-text">
+        <span class="section-badge">Metodología</span>
+        <h2>Enfoque STEAM</h2>
+        <p>Nuestro modelo educativo integra Ciencia, Tecnología, Ingeniería, Artes y Matemáticas en un enfoque interdisciplinario. Damos vital importancia a temas que preparan a nuestros alumnos para los retos del futuro.</p>
+        <p>Este enfoque desarrolla el pensamiento crítico, la creatividad y la capacidad de resolver problemas complejos, habilidades esenciales para el siglo XXI.</p>
+        <ul class="service-features">
+          <li>Ciencia experimental</li>
+          <li>Tecnología aplicada</li>
+          <li>Ingeniería creativa</li>
+          <li>Artes integradas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ROBÓTICA ═══════ -->
+<section class="section">
+  <div class="container">
+    <div class="service-full">
+      <div class="service-img-wrapper">
+        <img src="https://plus.unsplash.com/premium_photo-1663091651850-bd044f089c31?w=800&h=500&fit=crop&auto=format" alt="Niño interactuando con robot educativo en clase de robótica — aprendizaje STEAM interactivo" loading="lazy">
+      </div>
+      <div class="service-text">
+        <span class="section-badge">Tecnología</span>
+        <h2>Robótica y Actividades Extracurriculares</h2>
+        <p>Manejamos diversas actividades extracurriculares, entre las que destaca <strong>la robótica</strong>. Esta disciplina desarrolla el pensamiento lógico, la programación básica y la creatividad de nuestros estudiantes.</p>
+        <p>Además de la robótica, ofrecemos actividades que complementan la formación integral de cada alumno, fomentando sus talentos individuales.</p>
+        <ul class="service-features">
+          <li>Robótica educativa</li>
+          <li>Pensamiento lógico</li>
+          <li>Trabajo en equipo</li>
+          <li>Creatividad aplicada</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MÚSICA Y DANZA ═══════ -->
+<section class="section section-light">
+  <div class="container">
+    <div class="service-full reverse">
+      <div class="service-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1772627876581-3f3badb339ae?w=800&h=500&fit=crop&auto=format" alt="Banda escolar infantil con instrumentos musicales — música y danza en el Colegio Vasco de Quiroga" loading="lazy">
+      </div>
+      <div class="service-text">
+        <span class="section-badge">Artes</span>
+        <h2>Música y Danza</h2>
+        <p>Nuestra oferta educativa incluye música y danza como parte fundamental del desarrollo artístico y cultural de nuestros alumnos. Creemos que el arte es esencial para formar personas completas y sensibles.</p>
+        <p>Estas disciplinas complementan el enfoque STEAM, añadiendo la dimensión artística que completa una educación verdaderamente integral.</p>
+        <ul class="service-features">
+          <li>Clases de música</li>
+          <li>Danza y expresión corporal</li>
+          <li>Desarrollo artístico</li>
+          <li>Presentaciones escolares</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ INFRAESTRUCTURA ═══════ -->
+<section class="section">
+  <div class="container">
+    <div class="service-full">
+      <div class="service-img-wrapper">
+        <img src="assets/7.jpg" alt="Infraestructura tecnológica del Colegio Vasco de Quiroga — instalaciones modernas" loading="lazy">
+      </div>
+      <div class="service-text">
+        <span class="section-badge">Instalaciones</span>
+        <h2>Infraestructura Tecnológica</h2>
+        <p>Contamos con modernas instalaciones, salones equipados con <strong>wi-fi, pantallas y proyectores</strong>. Nuestro plantel está diseñado para facilitar un aprendizaje dinámico, interactivo y adaptado a las necesidades del siglo XXI.</p>
+        <p>Cada espacio del colegio está pensado para crear un ambiente seguro, estimulante y tecnológicamente preparado para la educación moderna.</p>
+        <ul class="service-features">
+          <li>Salones con pantallas</li>
+          <li>Conexión wi-fi</li>
+          <li>Proyectores digitales</li>
+          <li>Espacios seguros</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PRECIOS ═══════ -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Inversión</span>
+      <h2 class="section-title">Precios de Inscripción y Colegiaturas</h2>
+      <p class="section-subtitle">Educación de calidad al alcance de tu familia. Pagos flexibles a 3, 6 y 9 meses sin intereses con todas las tarjetas de crédito.</p>
+    </div>
+    <div class="prices-grid">
+      <div class="price-card">
+        <p class="price-grade">Inscripción</p>
+        <h2>1° de Primaria</h2>
+        <div class="price-amount">$2,000 MXN</div>
+        <p class="price-label">Costo de inscripción abril-mayo</p>
+        <ul class="price-list">
+          <li>Colegiatura de $3,600 al mes</li>
+          <li>Incluye seguro escolar</li>
+          <li>Incluye material de higiene</li>
+          <li>3, 6 y 9 meses sin intereses</li>
+          <li>Actividades extracurriculares</li>
+          <li>Hasta 10 horas de inglés semanales</li>
+        </ul>
+        <a href="https://wa.me/5215513072032?text=Hola,%20me%20gustaría%20solicitar%20información%20de%20su%20Primaria" target="_blank" class="btn btn-whatsapp">Solicitar informes</a>
+      </div>
+      <div class="price-card featured">
+        <p class="price-grade">Inscripción</p>
+        <h2>2° de Primaria</h2>
+        <div class="price-amount">$2,500 MXN</div>
+        <p class="price-label">Costo de inscripción abril-mayo</p>
+        <ul class="price-list">
+          <li>Colegiatura de $3,600 al mes</li>
+          <li>Incluye seguro escolar</li>
+          <li>Incluye material de higiene</li>
+          <li>3, 6 y 9 meses sin intereses</li>
+          <li>Actividades extracurriculares</li>
+          <li>Hasta 10 horas de inglés semanales</li>
+        </ul>
+        <a href="https://wa.me/5215513072032?text=Hola,%20me%20gustaría%20solicitar%20información%20de%20su%20Primaria" target="_blank" class="btn btn-whatsapp">Solicitar informes</a>
+      </div>
+      <div class="price-card">
+        <p class="price-grade">Inscripción</p>
+        <h2>3° a 6° de Primaria</h2>
+        <div class="price-amount">$2,800 MXN</div>
+        <p class="price-label">Costo de inscripción abril-mayo</p>
+        <ul class="price-list">
+          <li>Colegiatura de $3,600 al mes</li>
+          <li>Incluye seguro escolar</li>
+          <li>Incluye material de higiene</li>
+          <li>3, 6 y 9 meses sin intereses</li>
+          <li>Actividades extracurriculares</li>
+          <li>Hasta 10 horas de inglés semanales</li>
+        </ul>
+        <a href="https://wa.me/5215513072032?text=Hola,%20me%20gustaría%20solicitar%20información%20de%20su%20Primaria" target="_blank" class="btn btn-whatsapp">Solicitar informes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="section section-dark cta">
+  <div class="container">
+    <h2 class="section-title" style="color: var(--color-white);">¿Quieres conocer más<br>sobre nuestros servicios?</h2>
+    <p class="cta-text">Agenda una visita a nuestro plantel. ¡Te esperamos!</p>
+    <div class="hero-buttons">
+      <a href="contacto.html" class="btn btn-primary">Agendar visita</a>
+      <a href="https://wa.me/5215513072032?text=Hola,%20me%20gustaría%20solicitar%20información%20de%20su%20Primaria" target="_blank" class="btn btn-whatsapp">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        +52 55 1307 2032
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img src="assets/logo.png" alt="Colegio Vasco de Quiroga — Logo">
+        <p>Excelencia educativa en Iztapalapa.<br>Formando líderes del mañana.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="index.html">Inicio</a><br>
+        <a href="servicios.html">Servicios</a><br>
+        <a href="nosotros.html">Nosotros</a><br>
+        <a href="contacto.html">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>Calle Madrid #64, Col. Cerro de la Estrella<br>Alc. Iztapalapa, C.P. 09860<br>Ciudad de México</p>
+        <a href="https://wa.me/5215513072032" style="color:#25D366;">+52 55 1307 2032</a>
+      </div>
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <a href="https://www.linkedin.com/in/gerardo-rodriguez-davila-447992124/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;line-height:2;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn del Director
+        </a>
+        <a href="https://www.facebook.com/vascodequirogaoficial/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;line-height:2;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a href="https://www.instagram.com/colegiovascodequiroga/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;line-height:2;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="url(#ig-gradient2)"><defs><linearGradient id="ig-gradient2" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F58529"/><stop offset="25%" stop-color="#DD2A7B"/><stop offset="50%" stop-color="#8134AF"/><stop offset="100%" stop-color="#515BD4"/></linearGradient></defs><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          Instagram
+        </a>
+        <a href="https://wa.me/5215513072032" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;line-height:2;color:#25D366;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp
+        </a>
+        <a href="#" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;line-height:2;color:rgba(255,255,255,0.5);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          TikTok <!-- PENDIENTE: liga real -->
+        </a>
+        <a href="#" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;line-height:2;color:rgba(255,255,255,0.5);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          YouTube <!-- PENDIENTE: liga real -->
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Colegio Vasco de Quiroga. Todos los derechos reservados. &mdash; <a href="#" style="color:inherit;">Aviso de privacidad</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('menuToggle').addEventListener('click', function() {
+    document.getElementById('headerNav').classList.toggle('open');
+  });
+</script>
+</body>
+</html>
